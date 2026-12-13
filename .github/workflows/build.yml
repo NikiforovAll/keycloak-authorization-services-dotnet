@@ -93,6 +93,8 @@ jobs:
           lfs: true
           fetch-depth: 0
       - name: "Docker Hub Login"
+        # Secrets are not passed to pull_request runs from forks; pulls fall back to anonymous.
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
