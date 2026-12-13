@@ -106,7 +106,8 @@ Here is an configuration file for admin-api client.
         "acr",
         "profile",
         "roles",
-        "email"
+        "email",
+        "kc-admin-api"
     ],
     "optionalClientScopes": [
         "address",
