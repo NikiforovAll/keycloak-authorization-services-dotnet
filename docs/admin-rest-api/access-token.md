@@ -10,6 +10,10 @@ We need to create a *Service Account* in **master** realm, configure a special *
 
 Create a service account client called **"admin-api"** and enable *Client Authentication* and *Service Account Roles*.
 
+::: warning Keycloak 26.8.2 and later
+The Admin REST API accepts only tokens that carry the built-in **kc-admin-api** client scope. Keycloak assigns this scope to `admin-cli` and `security-admin-console` on upgrade, but not to your own clients. Assign **kc-admin-api** to the "admin-api" client as a *Default* client scope. If you do not, the Admin REST API returns `401 Unauthorized`. See [Migrating to 26.8.2](https://www.keycloak.org/docs/latest/upgrading/index.html).
+:::
+
 Then, [download adapter config](/configuration/configuration-keycloak#download-adapter-config) from Keycloak and added it to "appsettings.json" to "Keycloak section. Here is how it looks like:
 
 ```json
