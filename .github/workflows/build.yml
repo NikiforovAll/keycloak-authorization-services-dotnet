@@ -141,6 +141,8 @@ jobs:
     name: "Push NuGet Packages"
     needs: build
     if: github.event_name == 'release'
+    permissions:
+      id-token: write
     environment:
       name: "NuGet"
       url: https://www.nuget.org/packages?q=Keycloak.AuthServices
@@ -150,9 +152,14 @@ jobs:
         uses: actions/download-artifact@v4.1.8
         with:
           name: "windows-latest"
+      - name: "NuGet Login"
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
       - name: "Dotnet NuGet Push"
         run: |
           Get-ChildItem .\ -Filter *.nupkg |
           Where-Object { !$_.Name.Contains('preview') } |
-          ForEach-Object { dotnet nuget push $_ --source https://api.nuget.org/v3/index.json --skip-duplicate --api-key ${{secrets.NUGET_API_KEY}} }
+          ForEach-Object { dotnet nuget push $_ --source https://api.nuget.org/v3/index.json --skip-duplicate --api-key ${{ steps.login.outputs.NUGET_API_KEY }} }
         shell: pwsh
