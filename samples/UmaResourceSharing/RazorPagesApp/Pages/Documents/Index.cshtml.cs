@@ -50,6 +50,7 @@ public class IndexModel(
             {
                 ResourceId = resourceId,
                 Requester = userId,
+                ReturnNames = true,
             }
         );
 

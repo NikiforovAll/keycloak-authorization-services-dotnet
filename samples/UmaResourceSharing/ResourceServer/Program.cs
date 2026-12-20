@@ -120,6 +120,7 @@ app.MapPost(
                 {
                     ResourceId = resourceId,
                     Requester = userId,
+                    ReturnNames = true,
                 }
             );
 
