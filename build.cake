@@ -47,8 +47,8 @@ Task("Test")
                 Configuration = configuration,
                 Loggers = new string[]
                 {
-                    $"trx;LogFileName={project.GetFilenameWithoutExtension()}.trx",
-                    $"html;LogFileName={project.GetFilenameWithoutExtension()}.html",
+                    $"trx;LogFilePrefix={project.GetFilenameWithoutExtension()}",
+                    $"html;LogFilePrefix={project.GetFilenameWithoutExtension()}",
                 },
                 NoBuild = false,
                 NoRestore = false,
@@ -68,12 +68,14 @@ Task("IntegrationTest")
                 Configuration = configuration,
                 Loggers = new string[]
                 {
-                    $"trx;LogFileName={project.GetFilenameWithoutExtension()}.trx",
-                    $"html;LogFileName={project.GetFilenameWithoutExtension()}.html",
+                    $"trx;LogFilePrefix={project.GetFilenameWithoutExtension()}",
+                    $"html;LogFilePrefix={project.GetFilenameWithoutExtension()}",
                 },
                 NoBuild = false,
                 NoRestore = false,
                 ResultsDirectory = artefactsDirectory,
+                // One target framework at a time: parallel runs start two Keycloak fixtures at once and hang.
+                ArgumentCustomization = x => x.Append("-maxcpucount:1").Append("--blame-hang-timeout 5m"),
             });
     });
 
