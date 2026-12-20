@@ -62,6 +62,7 @@ Keycloak is seeded automatically via `--import-realm`:
 | Client | `api-client` — confidential, `clientAuthenticatorType: client-secret-jwt`, service accounts enabled |
 | Secret | `s3cr3t-f0r-signing-jwt-ass3rtion` (shared HMAC key, not sent over wire) |
 | Service Account Roles | `view-realm`, `view-users`, `query-users`, `query-realms` from `realm-management` |
+| Default Client Scopes | includes `kc-admin-api`, required by the Admin REST API since Keycloak 26.8.2 |
 
 ## Keycloak UI Setup (manual reference)
 
