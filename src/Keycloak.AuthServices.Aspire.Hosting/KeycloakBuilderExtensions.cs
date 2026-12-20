@@ -7,8 +7,8 @@ using Aspire.Hosting.ApplicationModel;
 /// </summary>
 public static class KeycloakBuilderExtensions
 {
-    private const string UserEnvVarName = "KEYCLOAK_ADMIN";
-    private const string PasswordEnvVarName = "KEYCLOAK_ADMIN_PASSWORD";
+    private const string UserEnvVarName = "KC_BOOTSTRAP_ADMIN_USERNAME";
+    private const string PasswordEnvVarName = "KC_BOOTSTRAP_ADMIN_PASSWORD";
     private const int DefaultContainerPort = 8080;
 
     /// <summary>
@@ -285,5 +285,5 @@ internal static class KeycloakContainerImageTags
 {
     public const string Registry = "quay.io";
     public const string Image = "keycloak/keycloak";
-    public const string Tag = "26.6.1";
+    public const string Tag = "26.8.3";
 }

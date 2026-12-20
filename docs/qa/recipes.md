@@ -127,10 +127,10 @@ Set `KC_HOSTNAME` so Keycloak always issues tokens with a fixed base URL regardl
 
 ```bash
 docker run -p 8080:8080 \
-  -e KEYCLOAK_ADMIN=admin \
-  -e KEYCLOAK_ADMIN_PASSWORD=admin \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
   -e KC_HOSTNAME=http://localhost:8080/ \
-  quay.io/keycloak/keycloak:26.6.1 start-dev
+  quay.io/keycloak/keycloak:26.8.3 start-dev
 ```
 
 Configure your API to fetch OIDC metadata via `host.docker.internal` (reachable from inside the container) while validating the fixed issuer:

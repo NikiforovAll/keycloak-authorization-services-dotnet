@@ -12,7 +12,7 @@ public class KeycloakFixture : IAsyncLifetime
 
     public KeycloakContainer Keycloak { get; } =
         new KeycloakBuilder()
-            .WithImage("quay.io/keycloak/keycloak:26.8.2")
+            .WithImage("quay.io/keycloak/keycloak:26.8.3")
             .WithBindMount(
                 Path.Combine(Directory.GetCurrentDirectory(), "KeycloakConfiguration"),
                 "/opt/keycloak/data/import/"
