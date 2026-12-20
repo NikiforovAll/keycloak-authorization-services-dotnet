@@ -2,7 +2,7 @@
 
 Keycloak 24+ supports [lightweight access tokens](https://www.keycloak.org/docs/latest/server_admin/#_using_lightweight_access_token) — valid signed JWTs that are stripped of business claims like `realm_access`, `resource_access`, and `preferred_username`. This reduces token size but means role-based authorization will silently fail (403 Forbidden) because the claims are missing from the JWT.
 
-`AddKeycloakTokenIntrospection()` solves this by calling the Keycloak [token introspection endpoint](https://www.keycloak.org/securing-apps/overview) to resolve the full claim set and enrich the `ClaimsPrincipal` before authorization runs.
+`AddKeycloakTokenIntrospection()` solves this by calling the Keycloak [token introspection endpoint](https://www.keycloak.org/securing-apps/oidc-layers#_token_introspection_endpoint) to resolve the full claim set and enrich the `ClaimsPrincipal` before authorization runs.
 
 *Table of Contents*:
 [[toc]]

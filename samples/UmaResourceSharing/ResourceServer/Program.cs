@@ -143,7 +143,7 @@ app.MapPost(
                 };
 
                 // Create via the Permission Ticket API (POST /permission/ticket)
-                var response = await protectionClient.CreatePermissionTicketWithResponseAsync(
+                var response = await protectionClient.CreateStoredPermissionTicketWithResponseAsync(
                     realm,
                     ticket
                 );
