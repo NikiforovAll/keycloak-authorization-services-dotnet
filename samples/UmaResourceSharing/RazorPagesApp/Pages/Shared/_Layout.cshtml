@@ -1,3 +1,5 @@
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +17,10 @@
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <a class="nav-link" asp-page="/Documents/Index">Documents</a>
-                    <a class="nav-link" asp-page="/Permissions/Index">Permissions</a>
+                    @if ((await AuthorizationService.AuthorizeAsync(User, "DocumentOwner")).Succeeded)
+                    {
+                        <a class="nav-link" asp-page="/Permissions/Index">Permissions</a>
+                    }
                 }
             </div>
             <div class="navbar-nav">

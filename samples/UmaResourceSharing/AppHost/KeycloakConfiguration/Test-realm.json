@@ -27,6 +27,10 @@
       "id" : "f1a1b1c1-0001-0001-0001-000000000003",
       "name" : "uma_authorization",
       "description" : "${role_uma_authorization}"
+    }, {
+      "id" : "f1a1b1c1-0001-0001-0001-000000000004",
+      "name" : "document-owner",
+      "description" : "Reviews and approves access requests for shared-document"
     } ]
   },
   "defaultRole" : {
@@ -188,6 +192,21 @@
       "config" : {
         "introspection.token.claim" : "true",
         "access.token.claim" : "true"
+      }
+    }, {
+      "id" : "b1000002-0000-0000-0000-000000000003",
+      "name" : "realm roles in id token",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-realm-role-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "multivalued" : "true",
+        "claim.name" : "realm_access.roles",
+        "jsonType.label" : "String",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "false"
       }
     } ],
     "defaultClientScopes" : [ "web-origins", "acr", "profile", "roles", "email", "basic" ],

@@ -12,7 +12,7 @@
       "type" : "password",
       "value" : "alice"
     } ],
-    "realmRoles" : [ "default-roles-test" ]
+    "realmRoles" : [ "default-roles-test", "document-owner" ]
   }, {
     "id" : "e1000001-0000-0000-0000-000000000002",
     "username" : "bob",

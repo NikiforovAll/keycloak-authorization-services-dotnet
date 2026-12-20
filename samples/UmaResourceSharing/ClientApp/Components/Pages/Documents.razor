@@ -326,7 +326,9 @@
             }
             else
             {
-                pendingError = $"Failed to load pending requests ({(int)response.StatusCode})";
+                pendingError = response.StatusCode == System.Net.HttpStatusCode.Forbidden
+                    ? "Only the resource owner (document-owner role) can review access requests."
+                    : $"Failed to load pending requests ({(int)response.StatusCode})";
             }
         }
         catch (Exception ex)

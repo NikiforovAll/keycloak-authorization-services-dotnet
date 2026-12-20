@@ -33,6 +33,10 @@ services
 
 services.AddAuthorization().AddKeycloakAuthorization().AddUmaPermissionTicketChallenge();
 
+services
+    .AddAuthorizationBuilder()
+    .AddPolicy("DocumentOwner", policy => policy.RequireRealmRoles("document-owner"));
+
 services.AddAuthorizationServer(configuration).AddStandardResilienceHandler();
 
 var tokenClientName = ClientCredentialsClientName.Parse("uma_protection");
@@ -183,7 +187,7 @@ app.MapGet(
             return Results.Ok(tickets);
         }
     )
-    .RequireAuthorization();
+    .RequireAuthorization("DocumentOwner");
 
 app.MapPut(
         "/permissions/{id}/approve",
@@ -201,7 +205,7 @@ app.MapPut(
             return Results.NoContent();
         }
     )
-    .RequireAuthorization();
+    .RequireAuthorization("DocumentOwner");
 
 app.MapDelete(
         "/permissions/{id}",
@@ -217,7 +221,7 @@ app.MapDelete(
             return Results.NoContent();
         }
     )
-    .RequireAuthorization();
+    .RequireAuthorization("DocumentOwner");
 
 app.MapGet(
         "/me",
