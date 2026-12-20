@@ -1,10 +1,12 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- FluentAssertions 8.12+ copies an agent skill into .agents/; the docs-reference submodule gives it two git roots and fails the build. -->
+    <FluentAssertionsSkill>false</FluentAssertionsSkill>
   </PropertyGroup>
 
   <ItemGroup Label="Package References">

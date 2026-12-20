@@ -38,11 +38,11 @@ autolabeler:
       - "**/*.md"
   - label: "enhancement"
     files:
-      - "Source/**/*"
+      - "src/**/*"
   - label: "maintenance"
     files:
       - ".github/**/*"
       - "Benchmarks/**/*"
       - "Images/**/*"
-      - "Tests/**/*"
+      - "tests/**/*"
       - "Tools/**/*"

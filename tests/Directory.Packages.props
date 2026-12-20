@@ -1,22 +1,30 @@
 <Project>
+  <PropertyGroup>
+    <MicrosoftExtensionsVersion>10.0.16</MicrosoftExtensionsVersion>
+    <MicrosoftExtensionsPlatformVersion>10.11.1</MicrosoftExtensionsPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <MicrosoftExtensionsVersion>11.0.1</MicrosoftExtensionsVersion>
+    <MicrosoftExtensionsPlatformVersion>11.1.0</MicrosoftExtensionsPlatformVersion>
+  </PropertyGroup>
   <ItemGroup Label="Test Framework">
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
     <PackageVersion Include="coverlet.collector" Version="8.0.1" />
-    <PackageVersion Include="FluentAssertions" Version="8.9.0" />
+    <PackageVersion Include="FluentAssertions" Version="8.12.0" />
     <PackageVersion Include="RichardSzalay.MockHttp" Version="7.0.0" />
     <PackageVersion Include="AutoFixture.Xunit2" Version="4.18.1" />
   </ItemGroup>
   <ItemGroup Label="Integration Test Dependencies">
-    <PackageVersion Include="Alba" Version="8.4.1" />
-    <PackageVersion Include="Duende.AccessTokenManagement" Version="4.2.0" />
-    <PackageVersion Include="Meziantou.Extensions.Logging.Xunit" Version="1.0.25" />
-    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.4.0" />
-    <PackageVersion Include="Testcontainers" Version="4.11.0" />
-    <PackageVersion Include="Testcontainers.Keycloak" Version="4.11.0" />
+    <PackageVersion Include="Alba" Version="8.5.3" />
+    <PackageVersion Include="Duende.AccessTokenManagement" Version="4.3.0" />
+    <PackageVersion Include="Meziantou.Extensions.Logging.Xunit" Version="1.0.27" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="$(MicrosoftExtensionsPlatformVersion)" />
+    <PackageVersion Include="Testcontainers" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.Keycloak" Version="4.17.0" />
   </ItemGroup>
   <ItemGroup Label="Compatibility">
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="10.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="$(MicrosoftExtensionsVersion)" />
   </ItemGroup>
 </Project>

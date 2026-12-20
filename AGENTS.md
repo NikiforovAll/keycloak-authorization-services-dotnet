@@ -57,7 +57,7 @@ dotnet cake
 - **Configuration section**: All projects bind to a `"Keycloak"` config section by default. Key properties: `AuthServerUrl`, `Realm`, `Resource` (client ID), `Credentials:Secret`.
 - **Central package management**: Versions in `src/Directory.Packages.props` and `tests/Directory.Packages.props`.
 - **MinVer versioning**: Version derived from git tags.
-- **Target framework**: net10.0
+- **Target frameworks**: net10.0 and net11.0 (src and tests)
 - **File-scoped namespaces** preferred (`.editorconfig`).
 - **Nullable reference types** enabled globally.
 
@@ -67,11 +67,7 @@ dotnet cake
 - Expression-bodied members preferred
 - XML documentation on public APIs
 
-## KeyBot (Agentic Workflow)
+## Maintenance
 
-- KeyBot is an automated repository assistant running as a GitHub Agentic Workflow
-- PRs from KeyBot have `[KeyBot]` title prefix and `automation`/`keybot` labels
-- KeyBot uses persistent repo memory on `memory/keybot` branch
-- To trigger on-demand: comment `/keybot <instructions>` on any issue or PR
-- Workflow spec: `.github/workflows/keybot.md`
+- Routine repo maintenance and Keycloak release gap scans: `.claude/skills/maintenance/SKILL.md`
 - Domain knowledge: `.github/agents/keycloak-expert.agent.md` + `skills/` directory
