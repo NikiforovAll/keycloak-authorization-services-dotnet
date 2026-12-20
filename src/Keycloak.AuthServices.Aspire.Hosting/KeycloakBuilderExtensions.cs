@@ -9,6 +9,10 @@ public static class KeycloakBuilderExtensions
 {
     private const string UserEnvVarName = "KC_BOOTSTRAP_ADMIN_USERNAME";
     private const string PasswordEnvVarName = "KC_BOOTSTRAP_ADMIN_PASSWORD";
+
+    // Keycloak before 26.0 reads only these; keep them so a custom tag older than 26 still gets an admin user.
+    private const string LegacyUserEnvVarName = "KEYCLOAK_ADMIN";
+    private const string LegacyPasswordEnvVarName = "KEYCLOAK_ADMIN_PASSWORD";
     private const int DefaultContainerPort = 8080;
 
     /// <summary>
@@ -47,6 +51,8 @@ public static class KeycloakBuilderExtensions
             {
                 context.EnvironmentVariables[UserEnvVarName] = server.UserNameReference;
                 context.EnvironmentVariables[PasswordEnvVarName] = server.PasswordReference;
+                context.EnvironmentVariables[LegacyUserEnvVarName] = server.UserNameReference;
+                context.EnvironmentVariables[LegacyPasswordEnvVarName] = server.PasswordReference;
             })
             .WithAnnotation(
                 new CommandLineArgsCallbackAnnotation(args =>
