@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Options;
 
-[Authorize]
+[Authorize(Policy = "DocumentOwner")]
 public class IndexModel(
     IKeycloakProtectionClient protectionClient,
     IOptions<KeycloakAuthorizationServerOptions> authzOptions

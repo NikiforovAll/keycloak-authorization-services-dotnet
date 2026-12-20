@@ -23,8 +23,8 @@ This directory contains samples demonstrating **UMA 2.0 (User-Managed Access)** 
 
 | Username | Password | Role                                                  |
 | -------- | -------- | ----------------------------------------------------- |
-| `alice`  | `alice`  | Resource Owner — has full access to `shared-document` |
-| `bob`    | `bob`    | Requesting Party — no access by default               |
+| `alice`  | `alice`  | Resource Owner — has full access to `shared-document`; the `document-owner` realm role lets her review and approve access requests |
+| `bob`    | `bob`    | Requesting Party — no access by default; can request access but not approve it |
 
 ## Running
 

@@ -50,6 +50,7 @@ public class IndexModel(
             {
                 ResourceId = resourceId,
                 Requester = userId,
+                ReturnNames = true,
             }
         );
 
@@ -69,7 +70,7 @@ public class IndexModel(
             Granted = false,
         };
 
-        var response = await protectionClient.CreatePermissionTicketWithResponseAsync(
+        var response = await protectionClient.CreateStoredPermissionTicketWithResponseAsync(
             realm,
             ticket
         );

@@ -41,7 +41,8 @@ services
     .AddKeycloakAuthorization()
     .AddAuthorizationBuilder()
     .AddPolicy("UmaRead", policy => policy.RequireProtectedResource("shared-document", "read"))
-    .AddPolicy("UmaWrite", policy => policy.RequireProtectedResource("shared-document", "write"));
+    .AddPolicy("UmaWrite", policy => policy.RequireProtectedResource("shared-document", "write"))
+    .AddPolicy("DocumentOwner", policy => policy.RequireRealmRoles("document-owner"));
 
 services
     .AddAuthorizationServer(options =>
